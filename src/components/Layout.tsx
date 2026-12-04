@@ -1,7 +1,8 @@
 // ABOUTME: Shared site chrome around routed pages: skip link, nav, the one <main>, footer.
 // ABOUTME: On every location change it applies the route's metadata (#70): title, description, robots.
+// ABOUTME: ScrollRestoration starts each new page at its top and restores the offset on Back/Forward.
 import { useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import { SiteNav } from './SiteNav';
 import { SiteFooter } from './SiteFooter';
 import { metaFor, type RouteMeta } from '../lib/routeMeta';
@@ -42,6 +43,7 @@ export function Layout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <ScrollRestoration />
     </>
   );
 }

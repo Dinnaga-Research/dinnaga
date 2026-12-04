@@ -188,7 +188,8 @@ export function DocViewer({ docPath, toRoute }: DocViewerProps) {
         event.preventDefault();
         const id = linkUrl.hash.slice(1);
         applyAnchorBehavior(root, id, docUrl);
-        navigateRef.current({ hash: '#' + id });
+        // The target is in the shadow root, where ScrollRestoration can't find it: keep our scroll.
+        navigateRef.current({ hash: '#' + id }, { preventScrollReset: true });
       } else if (classification === 'spa') {
         event.preventDefault();
         navigateRef.current(linkUrl.pathname + linkUrl.search + linkUrl.hash);
