@@ -12,7 +12,7 @@ export const SIGNATURES: Record<Exclude<DocFamily, 'quartz'>, string[]> = {
   weekly: ['--accent2', '--accent3', '--chip'],
 };
 
-const ACCENT_SOFT = 'color-mix(in srgb, var(--doc-accent) 12%, transparent)';
+const PLATFORM_SOFT = 'color-mix(in srgb, var(--doc-platform) 12%, transparent)';
 const GHOST = 'color-mix(in srgb, var(--doc-text) 5%, transparent)';
 const GROUND_SHARED = {
   '--ground': 'var(--doc-bg)',
@@ -84,10 +84,11 @@ const QUARTZ_DERIVED: Record<string, string> = {
 export const THEME_MAPS: Record<DocFamily, Record<string, string>> = {
   copilot: {
     ...GROUND_SHARED,
-    '--accent': 'var(--doc-accent)',
-    '--accent-soft': ACCENT_SOFT,
-    '--gold': 'var(--doc-accent-2)',
-    '--gold-bar': 'var(--doc-accent-2)',
+    // The sheets' own two-colour code: platform controls in the sheet's tone, doctrine in gold.
+    '--accent': 'var(--doc-platform)',
+    '--accent-soft': PLATFORM_SOFT,
+    '--gold': 'var(--doc-doctrine)',
+    '--gold-bar': 'var(--doc-doctrine)',
     '--ghost': GHOST,
   },
   slamwich: {

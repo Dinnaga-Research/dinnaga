@@ -148,6 +148,13 @@ export const THEME_ROLES: Record<
   },
 };
 
+/** The cheat sheets' resolved colours (tokens.css --doc-tone-*): platform per sheet, doctrine shared. */
+export const DOCTRINE = 'rgb(214, 174, 92)';
+export const CHEAT_SHEET_PLATFORM: Record<string, string> = {
+  '/atisha/llm-best-practices-github-copilot': 'rgb(185, 166, 222)',
+  '/atisha/llm-best-practices-copilot-studio': 'rgb(125, 191, 194)',
+};
+
 export const DOC_ROUTE_FAMILY: Record<string, ThemeFamily> = {
   '/atisha/llm-best-practices-github-copilot': 'copilot',
   '/atisha/llm-best-practices-copilot-studio': 'copilot',

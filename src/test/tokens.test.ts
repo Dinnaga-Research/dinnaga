@@ -185,6 +185,12 @@ describe('doc theme tokens (§9.1)', () => {
     '--doc-accent': { value: 'var(--dn-text)', resolves: '#ece4d3' },
     '--doc-accent-2': { value: 'var(--dn-text-2)', resolves: '#bdb5a6' },
     '--doc-accent-3': { value: 'var(--dn-text-label)', resolves: '#a39b8c' },
+    // Cheat sheet colour roles (2026-12-04 amendment): photographic toner colours, in docs only.
+    '--doc-tone-gold': { value: '#d6ae5c', resolves: '#d6ae5c' },
+    '--doc-tone-selenium': { value: '#b9a6de', resolves: '#b9a6de' },
+    '--doc-tone-blue': { value: '#7dbfc2', resolves: '#7dbfc2' },
+    '--doc-doctrine': { value: 'var(--doc-tone-gold)', resolves: '#d6ae5c' },
+    '--doc-platform': { value: 'var(--doc-accent)', resolves: '#ece4d3' },
     '--doc-font-display': { value: 'var(--dn-font-site)' },
     '--doc-display-stretch': { value: '112%' },
     '--doc-font-body': { value: '"Atkinson Hyperlegible Next", "Noto Sans", "Chivo Mono", system-ui, sans-serif' },
@@ -195,10 +201,13 @@ describe('doc theme tokens (§9.1)', () => {
     expect(Object.fromEntries(doc)).toEqual(Object.fromEntries(Object.entries(SPEC).map(([k, v]) => [k, v.value])));
   });
 
+  // A token is a hex literal, a --dn token, or another --doc token.
   const resolve = (name: string): string => {
-    const ref = /^var\((--dn-[a-z0-9-]+)\)$/.exec(doc.get(name) ?? '');
-    if (!ref) throw new Error(`${name} does not point at a --dn token`);
-    return hex(ref[1]!);
+    const value = doc.get(name) ?? '';
+    if (/^#[0-9a-f]{6}$/.test(value)) return value;
+    const ref = /^var\((--(?:dn|doc)-[a-z0-9-]+)\)$/.exec(value);
+    if (!ref) throw new Error(`${name} is neither a hex nor a --dn or --doc token`);
+    return ref[1]!.startsWith('--doc-') ? resolve(ref[1]!) : hex(ref[1]!);
   };
 
   it('each colour token resolves to its §9.1 hex, and none to the tested red', () => {
@@ -217,6 +226,20 @@ describe('doc theme tokens (§9.1)', () => {
     expect(contrast(muted!, surface!)).toBeGreaterThanOrEqual(9);
     expect(contrast(resolve('--doc-accent'), bg!)).toBeGreaterThanOrEqual(14.5);
     expect(round2(contrast(resolve('--doc-accent-3'), resolve('--doc-line-soft')))).toBe(5.25);
+  });
+
+  it('gives the cheat sheet tones at least 7:1 on bg and paper, well clear of the tested red', () => {
+    const [bg, surface] = ['--doc-bg', '--doc-surface'].map(resolve);
+    for (const tone of ['--doc-tone-gold', '--doc-tone-selenium', '--doc-tone-blue']) {
+      expect(contrast(resolve(tone), bg!), `${tone} on bg`).toBeGreaterThanOrEqual(7);
+      expect(contrast(resolve(tone), surface!), `${tone} on paper`).toBeGreaterThanOrEqual(7);
+      // a tone and the red would read as one colour if they were close in lightness and hue
+      expect(contrast(resolve(tone), '#e8492d'), `${tone} vs tested red`).toBeGreaterThanOrEqual(1.5);
+    }
+    // body text on a tone's 12% code chip, as the sheets composite --accent-soft
+    for (const tone of ['--doc-tone-selenium', '--doc-tone-blue']) {
+      expect(contrast(resolve('--doc-text'), blend(resolve(tone), 0.12, surface!)), tone).toBeGreaterThanOrEqual(7);
+    }
   });
 
   it('keeps text at least 7:1 on every composited highlight, with the §9.2 composites', () => {

@@ -125,6 +125,14 @@
   --doc-accent: var(--dn-text);
   --doc-accent-2: var(--dn-text-2);
   --doc-accent-3: var(--dn-text-label);
+  /* Cheat sheet colour roles (amends §9.1, 2026-12-04; spec 2026-12-04-cheat-sheet-tones.md).
+     Photographic toner colours, used in docs only: doctrine is gold toner in every sheet, and each
+     sheet's platform takes its own tone, set on the viewer host from DocEntry.tone. Never red. */
+  --doc-tone-gold: #d6ae5c;       /* 8.89:1 on paper */
+  --doc-tone-selenium: #b9a6de;   /* 8.45:1 on paper; GitHub Copilot */
+  --doc-tone-blue: #7dbfc2;       /* 8.92:1 on paper; Copilot Studio */
+  --doc-doctrine: var(--doc-tone-gold);
+  --doc-platform: var(--doc-accent); /* neutral unless the sheet sets a tone */
   --doc-font-display: var(--dn-font-site);
   --doc-display-stretch: 112%;
   --doc-font-body: "Atkinson Hyperlegible Next", "Noto Sans", "Chivo Mono", system-ui, sans-serif;

@@ -22,6 +22,7 @@ export function BackstageDoc({ docs = DOCS }: { docs?: DocEntry[] }) {
       dateLine={`Published ${formatPausedSince(doc.published)}`}
       note={doc.note || undefined}
       docPath={doc.docPath}
+      tone={doc.tone}
     />
   );
 }

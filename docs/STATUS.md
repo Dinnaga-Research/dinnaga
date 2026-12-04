@@ -1,8 +1,10 @@
 # Dinnaga.ai — Status & Outstanding
 
-_Last updated 2026-12-03._
+_Last updated 2026-12-04._
 
 ## Recent changes
+- **Cheat sheet colours** (2026-12-04, spec `docs/superpowers/specs/2026-12-04-cheat-sheet-tones.md`). The two Copilot sheets keep their standalone colour code in the reader, in toner colours: doctrine in gold toner `#d6ae5c` in both, the platform in selenium `#b9a6de` (GitHub) and blue toner `#7dbfc2` (Copilot Studio). Other docs stay neutral.
+- **New pages open at the top** (2026-12-04). The router had no scroll restoration, so a doc opened from far down the homepage landed at the bottom of the still-loading page and then deep inside the doc. `<ScrollRestoration />` in Layout fixes it; Back restores the offset, and a loading doc holds a screen of space so the footer doesn't flash up.
 - **Type: Archivo replaced by IBM Plex Sans + Plex Mono** (2026-12-03, spec `docs/superpowers/specs/2026-12-03-type-plex.md`). Labels, nav, meta marks and stage names in Plex Mono; a calmer, smaller scale; the Repositories/Gists sub-heads enlarged. Chosen from four directions prototyped on the branch `prototype/type-variants`. Docs keep Atkinson and Chivo Mono for body and code.
 - **Darkroom shipped on the branch `refresh/darkroom`** (2026-11-13, #63–#72; production when the PR merges). The site moves to the Darkroom visual system (spec `docs/superpowers/specs/2026-11-12-darkroom.md`): Archivo as the one site family, warm neutrals, safelight red only on tested marks and the stamp. The homepage leads with a scroll-scrubbed frame sequence of the method (five stills under reduced motion), then the library. New pages: `/building`, Behind the scenes under `/backstage`. Docs read in the rethemed shadow-DOM reader.
 - **Removed with Darkroom:** the home terminal and its unlock phrase, the Cromulon, the boot ticker, lime, Departure Mono and JetBrains Mono. `/backstage` is reached by URL only.

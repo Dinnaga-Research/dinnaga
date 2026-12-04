@@ -10,6 +10,9 @@ export interface NavLink {
 
 export type DocKind = 'Cheat sheet' | 'Report' | 'Living document';
 
+/** A cheat sheet's platform colour in the reader: a --doc-tone-* token (tokens.css). */
+export type DocTone = 'selenium' | 'blue';
+
 /** One Doc in the catalogue. Without `publish: true` it lives Behind the scenes (#26, #63). */
 export interface DocEntry {
   slug: string;
@@ -27,6 +30,8 @@ export interface DocEntry {
   kind?: DocKind;
   // What the doc was checked against, shown after the tested mark.
   tested?: string;
+  // A cheat sheet's platform colour in the reader; without one its platform marks stay neutral.
+  tone?: DocTone;
 }
 
 /** A Doc on Atisha: published, with its kind and tested line. */

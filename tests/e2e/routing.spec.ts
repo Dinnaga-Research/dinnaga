@@ -72,3 +72,53 @@ test('the e2e server answers /api/living from the fixture, never the live APIs',
   expect(res.status()).toBe(200);
   expect(await res.json()).toEqual(fullFixture);
 });
+
+// A new page starts at its top. Without this, a doc opened from far down the homepage inherited
+// that scroll offset: clamped to the bottom while the doc loaded, then dropped deep inside it.
+for (const vp of [
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'phone', width: 390, height: 844 },
+]) {
+  test(`@ ${vp.name}: a doc opened from far down the homepage starts at its top, and Back returns to the link`, async ({ page }) => {
+    await page.setViewportSize(vp);
+    await page.goto('/');
+    const link = page.getByRole('main').locator('a[href="/atisha/llm-best-practices-github-copilot"]').first();
+    await link.scrollIntoViewIfNeeded();
+    const from = await page.evaluate(() => window.scrollY);
+    expect(from).toBeGreaterThan(1000);
+    await link.click();
+    await expect(page).toHaveURL('/atisha/llm-best-practices-github-copilot');
+    await expect(page.locator('.doc-host[aria-busy="false"]')).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await page.waitForTimeout(300); // nothing moves it afterwards
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await page.goBack();
+    await expect(page).toHaveURL('/');
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(from - 50);
+  });
+
+  test(`@ ${vp.name}: leaving a scrolled doc by the site nav starts the next page at its top`, async ({ page }) => {
+    await page.setViewportSize(vp);
+    await page.goto('/atisha/llm-best-practices-github-copilot');
+    await expect(page.locator('.doc-host[aria-busy="false"]')).toHaveCount(1);
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    await page.locator('.doc-colophon').scrollIntoViewIfNeeded();
+    await page.getByRole('navigation', { name: 'Doc' }).getByRole('link', { name: '← Atisha' }).click();
+    await expect(page).toHaveURL('/atisha');
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+}
+
+test('while a doc loads, the reader holds a screen of space and the footer stays below the fold', async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((r) => (release = r));
+  await page.route('**/artifact-docs/llm-best-practices-github-copilot.html', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/atisha/llm-best-practices-github-copilot');
+  await expect(page.locator('.doc-host[aria-busy="true"]')).toHaveCount(1);
+  await expect(page.locator('.site-footer')).not.toBeInViewport();
+  release();
+  await expect(page.locator('.doc-host[aria-busy="false"]')).toHaveCount(1);
+});
