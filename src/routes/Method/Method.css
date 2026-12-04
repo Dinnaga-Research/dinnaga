@@ -23,8 +23,8 @@
 
 .method-stage__name {
   font-size: var(--dn-t-stage);
-  font-stretch: var(--dn-wdth-label);
-  font-weight: 800;
+  font-family: var(--dn-font-label);
+  font-weight: 400;
   line-height: var(--dn-lh-stage);
   letter-spacing: var(--dn-ls-stage);
 }

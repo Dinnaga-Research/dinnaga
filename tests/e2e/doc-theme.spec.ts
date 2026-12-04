@@ -22,7 +22,7 @@ const SURFACE = 'rgb(21, 19, 17)';
 const TEXT = 'rgb(236, 228, 211)';
 const MUTED = 'rgb(189, 181, 166)';
 const BODY_FACE = '"Atkinson Hyperlegible Next"';
-const DISPLAY_FACE = /^"?Archivo"?,/;
+const DISPLAY_FACE = /^"?IBM Plex Sans"?,/;
 const MONO_FACE = /^"?Chivo Mono"?,/;
 
 const VIEWPORTS = [
@@ -156,7 +156,7 @@ async function checkFonts(page: Page, family: ThemeFamily) {
     const body = sr.querySelector('doc-body')!;
     const h1 = sr.querySelector('h1')!;
     await document.fonts.load('16px "Atkinson Hyperlegible Next"');
-    await document.fonts.load('800 32px Archivo');
+    await document.fonts.load('600 32px "IBM Plex Sans"');
     await document.fonts.load('16px "Chivo Mono"');
     // every rendered element whose face is a monospace one: the doc's code, labels and figures
     const faces = [...sr.querySelectorAll('doc-body *')]
@@ -171,7 +171,7 @@ async function checkFonts(page: Page, family: ThemeFamily) {
       hasCode: !!sr.querySelector('code, pre, kbd, samp'),
       synthesis: getComputedStyle(host).fontSynthesis,
       bodyLoaded: document.fonts.check('16px "Atkinson Hyperlegible Next"'),
-      displayLoaded: document.fonts.check('800 32px Archivo'),
+      displayLoaded: document.fonts.check('600 32px "IBM Plex Sans"'),
       monoLoaded: document.fonts.check('16px "Chivo Mono"'),
     };
   });
@@ -208,7 +208,7 @@ for (const vp of VIEWPORTS) {
         await target.open(page, context);
         await checkContrast(page, family);
       });
-      test(`${target.label}: doc-body in Atkinson, h1 in Archivo at 112%, code in Chivo Mono, fonts load`, async ({ page, context }) => {
+      test(`${target.label}: doc-body in Atkinson, h1 in Plex Sans at 112%, code in Chivo Mono, fonts load`, async ({ page, context }) => {
         await target.open(page, context);
         await checkFonts(page, family);
       });
@@ -229,7 +229,7 @@ for (const vp of VIEWPORTS) {
         await test.step(`ground is --doc-bg's resolved ${BG}, text is --doc-text`, () => checkGround(page, 'quartz'));
         await test.step('mapped variables resolve to the §13.2 values and none is lime', () => checkVariables(page, 'quartz'));
         await test.step('text >= 14.5:1, muted >= 9:1, accent >= 14.5:1, highlights with text >= 7:1', () => checkContrast(page, 'quartz'));
-        await test.step('doc-body in Atkinson, h1 in Archivo at 112%, code in Chivo Mono, fonts load', () => checkFonts(page, 'quartz'));
+        await test.step('doc-body in Atkinson, h1 in Plex Sans at 112%, code in Chivo Mono, fonts load', () => checkFonts(page, 'quartz'));
         await test.step('no page overflow, no console errors', async () => {
           await page.waitForLoadState('networkidle');
           await noHorizontalOverflow(page);

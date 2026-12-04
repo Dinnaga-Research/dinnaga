@@ -1,5 +1,5 @@
 // ABOUTME: Rendered checks for the Darkroom system (spec §10): warm-black ground, red only on tested
-// ABOUTME: marks and the stamp, caps only in condensed roles, text ≥ 12px, Archivo loaded, font budget.
+// ABOUTME: marks and the stamp, caps only in the mono label role, text ≥ 12px, Plex loaded, font budget.
 import { expect, test, type Page } from '@playwright/test';
 
 const ROUTES = [
@@ -17,7 +17,8 @@ const VIEWPORTS = [
   { width: 390, height: 844 },
 ];
 const RED = 'rgb(232, 73, 45)';
-const DELETED_FONTS = /archivo-expanded|jetbrains|departure/i;
+const DELETED_FONTS = /archivo|jetbrains|departure/i;
+const SITE_FONTS = ['/fonts/plex-mono-400.woff2', '/fonts/plex-mono-500.woff2', '/fonts/plex-sans-var.woff2'];
 
 async function open(page: Page, path: string) {
   await page.route('**/api/living', (route) => route.abort());
@@ -31,7 +32,7 @@ for (const viewport of VIEWPORTS) {
     test.describe(`${path} at ${viewport.width}px`, () => {
       test.use({ viewport });
 
-      test('ground, red, caps, text size and Archivo', async ({ page }) => {
+      test('ground, red, caps, text size and Plex', async ({ page }) => {
         const fontRequests: string[] = [];
         page.on('request', (r) => {
           if (r.resourceType() === 'font' || /\.woff2?$/.test(r.url())) fontRequests.push(r.url());
@@ -39,7 +40,8 @@ for (const viewport of VIEWPORTS) {
         await open(page, path);
 
         expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(13, 12, 11)');
-        expect(await page.evaluate(() => document.fonts.check('600 13px Archivo'))).toBe(true);
+        expect(await page.evaluate(() => document.fonts.check('600 16px "IBM Plex Sans"'))).toBe(true);
+        expect(await page.evaluate(() => document.fonts.check('500 13px "IBM Plex Mono"'))).toBe(true);
         expect(fontRequests.filter((u) => DELETED_FONTS.test(u))).toEqual([]);
 
         const problems = await page.evaluate((red) => {
@@ -73,12 +75,13 @@ for (const viewport of VIEWPORTS) {
             const size = parseFloat(cs.fontSize);
             if (size < 12) out.push(`size: ${name(el)} ${cs.fontSize}`);
             if (cs.textTransform === 'uppercase') {
-              if (parseFloat(cs.fontStretch) > 75) out.push(`caps: ${name(el)} at ${cs.fontStretch}`);
+              if (!cs.fontFamily.replace(/"/g, '').startsWith('IBM Plex Mono')) out.push(`caps: ${name(el)} in ${cs.fontFamily}`);
               const ls = parseFloat(cs.letterSpacing);
               if (!Number.isNaN(ls) && ls > 0.08 * size + 0.01) out.push(`tracking: ${name(el)} ${cs.letterSpacing}`);
             }
             if (/^H[1-6]$/.test(el.tagName) && cs.textTransform !== 'none') out.push(`heading caps: ${name(el)}`);
-            if (!cs.fontFamily.replace(/"/g, '').startsWith('Archivo') && !el.closest('[data-doc-host]')) {
+            const fam = cs.fontFamily.replace(/"/g, '');
+            if (!/^IBM Plex (Sans|Mono),/.test(fam) && !el.closest('[data-doc-host]')) {
               out.push(`family: ${name(el)} ${cs.fontFamily}`);
             }
           }
@@ -90,7 +93,7 @@ for (const viewport of VIEWPORTS) {
   }
 }
 
-test('font bytes on a cold load of / are at most 100 KB, from Archivo only', async ({ page, browserName }) => {
+test('font bytes on a cold load of / are at most 100 KB, from the Plex site files only', async ({ page, browserName }) => {
   const fonts: { url: string; bytes: number }[] = [];
   page.on('response', async (r) => {
     if (/\.woff2$/.test(r.url())) fonts.push({ url: r.url(), bytes: (await r.body()).length });
@@ -98,11 +101,11 @@ test('font bytes on a cold load of / are at most 100 KB, from Archivo only', asy
   await open(page, '/');
   await expect.poll(() => fonts.length).toBeGreaterThan(0);
   // WebKit loads same-origin @font-face files in no-cors mode, so it cannot reuse the (CORS) preload
-  // and fetches archivo-var.woff2 twice. Count each file once there; Chromium must fetch it once.
+  // and fetches the preloaded files twice. Count each file once there; Chromium must fetch it once.
   const files = browserName === 'webkit' ? [...new Map(fonts.map((f) => [f.url, f])).values()] : fonts;
   const total = files.reduce((n, f) => n + f.bytes, 0);
   expect(total).toBeLessThanOrEqual(100 * 1024);
-  expect(files.map((f) => new URL(f.url).pathname)).toEqual(['/fonts/archivo-var.woff2']);
+  expect(files.map((f) => new URL(f.url).pathname).sort()).toEqual(SITE_FONTS);
 });
 
 test('the nav brand mark takes the text colour', async ({ page }) => {

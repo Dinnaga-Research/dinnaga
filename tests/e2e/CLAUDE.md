@@ -10,7 +10,7 @@ Specs that need another state `page.route('**/api/living')` to `failed.json`/`em
   links, the 404, skip link first, focus rings. `routing` — every route deep-links; 404s keep their URL.
 - `responsive` — no horizontal overflow on every page route at 320–1920 (incl. the 760–1100 band).
 - `visual-lint` — spec §10 rendered checks: ground, red only on `.tested-mark`/`.stamp`, caps, 12px
-  floor, Archivo loaded, font budget, reduced motion starts no transition. `a11y` — landmarks.
+  floor, Plex loaded, font budget, reduced motion starts no transition. `a11y` — landmarks.
 - `home` — the run (frames, rail, stamp), the library, section order, Tab order and skip, reduced
   motion, budgets, LCP/CLS (chromium). `frames` — `/dev/frames` engine budgets (paint and build-size
   tests chromium only). `method` — /method contact sheet stills and /colophon (Noto loads `ṇ`).

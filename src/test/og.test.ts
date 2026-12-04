@@ -78,9 +78,10 @@ describe('card template', () => {
     expect(t).not.toMatch(/gradient|box-shadow|text-shadow|filter:/i);
   });
 
-  it('loads Archivo from the site files only', () => {
+  it('loads IBM Plex from the site files only', () => {
     const t = TEMPLATE();
-    expect(t).toContain('../public/fonts/archivo-var.woff2');
+    expect(t).toContain('../public/fonts/plex-sans-var.woff2');
+    expect(t).toContain('../public/fonts/plex-mono-500.woff2');
     expect(t).not.toMatch(/fonts\.googleapis|JetBrains|Departure|Marathon/i);
   });
 });

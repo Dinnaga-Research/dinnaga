@@ -58,9 +58,12 @@ async function renderCard(browser: Browser): Promise<void> {
   await page.goto(`file://${join(ROOT, 'scripts', 'og-template.html')}`, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   const loaded = await page.evaluate(
-    () => document.fonts.check('800 96px Archivo') && [...document.fonts].every((f) => f.status === 'loaded'),
+    () =>
+      document.fonts.check('600 96px "IBM Plex Sans"') &&
+      document.fonts.check('500 30px "IBM Plex Mono"') &&
+      [...document.fonts].every((f) => f.status === 'loaded'),
   );
-  if (!loaded) throw new Error('Archivo did not load from public/fonts/archivo-var.woff2');
+  if (!loaded) throw new Error('IBM Plex did not load from public/fonts/plex-sans-var.woff2 and plex-mono-500.woff2');
   await page.screenshot({ path: join(PUBLIC, 'og.png') });
   await page.close();
 }

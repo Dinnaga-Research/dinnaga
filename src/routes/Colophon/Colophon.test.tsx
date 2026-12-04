@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { Colophon } from './Colophon';
 
 const TYPE =
-  'Set in Archivo. Documents are set in Atkinson Hyperlegible Next, with Chivo Mono for code. Noto Sans fills in Greek and the dotted IAST letters. Every face is under the SIL Open Font License and served from this site.';
+  'Set in IBM Plex Sans, with IBM Plex Mono for labels. Documents are set in Atkinson Hyperlegible Next, with Chivo Mono for code. Noto Sans fills in Greek and the dotted IAST letters. Every face is under the SIL Open Font License and served from this site.';
 const BUILD =
   'Built with React and Vite, and hosted on Vercel. Merging to the main branch deploys the site. The Building page reads GitHub and the Substack through a small Vercel function.';
 const SOURCE =
@@ -30,6 +30,8 @@ function fontFaceFamilies(): Set<string> {
 // Faces a colophon here could plausibly name: those the site has shipped, and the spec §11 banned list.
 // A family counts as named when it appears as a whole phrase that is not part of a longer known name.
 const KNOWN_FACES = [
+  'IBM Plex Sans',
+  'IBM Plex Mono',
   'Archivo',
   'Archivo Expanded',
   'Atkinson Hyperlegible',

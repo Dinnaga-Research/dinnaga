@@ -6,27 +6,34 @@ Ranges
   LATIN   U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,
           U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
   EXTA    U+0100-017F (Latin Extended-A, for the IAST macron letters)
-  ARROWS  U+2190-2199 (Archivo's cmap carries them, so no Chivo Mono fallback is needed on the site)
+  ARROWS  U+2190-2199 (Plex Sans and Plex Mono carry them, so no Chivo Mono fallback is needed on the site)
   IAST-GREEK  U+0323,U+0391-03A9,U+03B1-03C9 and the IAST dot-below letters
 
-The "static subsets" rule is relaxed for Archivo only (Darkroom, 2026-11-12): the width axis is
-the site's voice switch (labels at wdth 62, display at 125), and one variable file is smaller than
-the five static instances it replaces. Latin Extended-A would take that file to about 115 KB, over
-the 95 KB budget, so it ships as a second variable file that loads only when a page uses one of
-its letters (unicode-range).
+Site faces since 2026-12-03 (spec docs/superpowers/specs/2026-12-03-type-plex.md): IBM Plex Sans
+(variable weight, width pinned at 100) and IBM Plex Mono (static 400/500). Plex Sans's Latin
+Extended-A ships as a second file under the same family that loads only when a page uses one of
+its letters (unicode-range); Plex Mono carries it inline (labels are short).
 
-archivo-var.woff2  (Darkroom, built 2026-11-12, preloaded on every page)
-  Family: Archivo
-  Source: google/fonts 47d54ca1ebb14fd864695f1d39dc734f39017c33 ofl/archivo/Archivo[wdth,wght].ttf
-  Instance: fonttools varLib.instancer wdth=62:125 wght=400:800 (both axes kept)
+plex-sans-var.woff2  (built 2026-12-03, preloaded on every page)
+  Family: IBM Plex Sans
+  Source: google/fonts 47d54ca1ebb14fd864695f1d39dc734f39017c33 ofl/ibmplexsans/IBMPlexSans[wdth,wght].ttf
+  Instance: fonttools varLib.instancer wdth=100 wght=400:600 (weight kept variable)
   Ranges: LATIN + ARROWS
-  Bytes: 90100
+  Bytes: 37764
 
-archivo-var-exta.woff2  (Darkroom, built 2026-11-12, on demand)
-  Family: Archivo
+plex-sans-var-exta.woff2  (built 2026-12-03, on demand)
+  Family: IBM Plex Sans
   Source: as above, same instance
   Ranges: EXTA
-  Bytes: 43288
+  Bytes: 15620
+
+plex-mono-400.woff2, plex-mono-500.woff2  (built 2026-12-03; 500 preloaded)
+  Family: IBM Plex Mono
+  Source: google/fonts 47d54ca1ebb14fd864695f1d39dc734f39017c33
+          ofl/ibmplexmono/IBMPlexMono-Regular.ttf and IBMPlexMono-Medium.ttf
+  Instance: static upstream
+  Ranges: LATIN + ARROWS + EXTA
+  Bytes: 18916, 19360
 
 chivo-mono-400.woff2  (Darkroom, built 2026-11-12, doc code only)
   Family: Chivo Mono
@@ -58,6 +65,6 @@ noto-sans-iast-greek-400.woff2, -500  (unchanged, fallback on demand)
   Bytes: 8132, 8220
 
 Removed 2026-11-12: archivo-expanded-800, jetbrains-mono-400/500, departure-mono-400 and their
-licence files.
+licence files. Removed 2026-12-03: archivo-var, archivo-var-exta and OFL-Archivo.txt.
 
-Total: 238,156 bytes (the homepage loads archivo-var.woff2 only: 90,100 bytes)
+Total: 196,428 bytes (a cold load of / fetches plex-sans-var, plex-mono-400 and plex-mono-500: 76,040 bytes)

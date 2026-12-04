@@ -1,7 +1,7 @@
 #!/bin/bash
 # ABOUTME: Builds the self-hosted fonts in public/fonts/ (spec 2026-11-12-darkroom.md §4.1–4.2).
 # ABOUTME: Usage: bun run fonts [-- --all]. Needs uv (fonttools via uvx, no project dependency) and network.
-# By default it builds the Darkroom files (Archivo, Chivo Mono). --all also rebuilds the doc faces
+# By default it builds the site files (IBM Plex Sans, IBM Plex Mono, Chivo Mono). --all also rebuilds the doc faces
 # (Atkinson, Noto Sans), whose committed files predate this script's fonttools version: their bytes
 # change on a rebuild, so only pass --all when they need to change.
 set -euo pipefail
@@ -40,7 +40,9 @@ subset() {
 
 mkdir -p "$FONTS_DIR"
 echo "Downloading sources from google/fonts@$COMMIT ..."
-fetch "ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf" "$TMP/Archivo.ttf"
+fetch "ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf" "$TMP/PlexSans.ttf"
+fetch "ofl/ibmplexmono/IBMPlexMono-Regular.ttf" "$TMP/PlexMono-400.ttf"
+fetch "ofl/ibmplexmono/IBMPlexMono-Medium.ttf" "$TMP/PlexMono-500.ttf"
 fetch "ofl/chivomono/ChivoMono%5Bwght%5D.ttf" "$TMP/ChivoMono.ttf"
 if [ "$ALL" = 1 ]; then
   fetch "ofl/atkinsonhyperlegiblenext/AtkinsonHyperlegibleNext%5Bwght%5D.ttf" "$TMP/Atkinson.ttf"
@@ -48,13 +50,19 @@ if [ "$ALL" = 1 ]; then
   fetch "ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf" "$TMP/NotoSans.ttf"
 fi
 
-# Archivo keeps both axes (the width axis is the voice switch). LATIN + ARROWS is the preloaded
-# file (≤ 95 KB); Latin Extended-A would take it to ~115 KB, so it is a second file that the
-# browser fetches only when a page uses one of its letters (unicode-range), e.g. ā in Dignāga.
-echo "Archivo (variable, wdth 62–125, wght 400–800)"
-instance "$TMP/Archivo.ttf" "$TMP/archivo-var.ttf" wdth=62:125 wght=400:800
-subset "$TMP/archivo-var.ttf" "$FONTS_DIR/archivo-var.woff2" "$LATIN,$ARROWS"
-subset "$TMP/archivo-var.ttf" "$FONTS_DIR/archivo-var-exta.woff2" "$EXTA"
+# Plex Sans: width pinned at 100, weight kept variable over the range the site uses (400-600).
+# LATIN + ARROWS is the preloaded file; Latin Extended-A (the IAST macron letters) is a second
+# file the browser fetches only when a page uses one of its letters (unicode-range).
+echo "IBM Plex Sans (variable, wght 400-600, wdth 100)"
+instance "$TMP/PlexSans.ttf" "$TMP/plex-sans-var.ttf" wdth=100 wght=400:600
+subset "$TMP/plex-sans-var.ttf" "$FONTS_DIR/plex-sans-var.woff2" "$LATIN,$ARROWS"
+subset "$TMP/plex-sans-var.ttf" "$FONTS_DIR/plex-sans-var-exta.woff2" "$EXTA"
+
+# Plex Mono: labels, nav, meta and stage names. Static upstream; two weights.
+echo "IBM Plex Mono (labels and nav)"
+for w in 400 500; do
+  subset "$TMP/PlexMono-$w.ttf" "$FONTS_DIR/plex-mono-$w.woff2" "$LATIN,$ARROWS,$EXTA"
+done
 
 echo "Chivo Mono (doc code)"
 for w in 400 500; do
@@ -79,7 +87,8 @@ done
 fi
 
 echo "Licences"
-fetch "ofl/archivo/OFL.txt" "$FONTS_DIR/OFL-Archivo.txt"
+fetch "ofl/ibmplexsans/OFL.txt" "$FONTS_DIR/OFL-IBMPlexSans.txt"
+fetch "ofl/ibmplexmono/OFL.txt" "$FONTS_DIR/OFL-IBMPlexMono.txt"
 fetch "ofl/chivomono/OFL.txt" "$FONTS_DIR/OFL-ChivoMono.txt"
 fetch "ofl/atkinsonhyperlegiblenext/OFL.txt" "$FONTS_DIR/OFL-AtkinsonHyperlegibleNext.txt"
 fetch "ofl/notosans/OFL.txt" "$FONTS_DIR/OFL-NotoSans.txt"

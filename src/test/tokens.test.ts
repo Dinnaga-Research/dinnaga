@@ -126,8 +126,9 @@ describe('colour tokens (§3)', () => {
 });
 
 describe('type, layout and motion tokens (§4.2-§6)', () => {
-  it('declares the stacks of §4.2', () => {
-    expect(dn.get('--dn-font-site')).toBe('"Archivo", "Noto Sans", "Helvetica Neue", Arial, sans-serif');
+  it('declares the stacks of §4.2 (IBM Plex since 2026-12-03)', () => {
+    expect(dn.get('--dn-font-site')).toBe('"IBM Plex Sans", "Noto Sans", "Helvetica Neue", Arial, sans-serif');
+    expect(dn.get('--dn-font-label')).toBe('"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace');
   });
 
   it('declares the width tokens of §4.4', () => {

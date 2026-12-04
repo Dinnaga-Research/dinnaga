@@ -11,8 +11,20 @@
   overflow-wrap: break-word;
 }
 
+/* The Repositories / Gists sub-heads: a small mono heading, larger and brighter than a label
+   (the 0.875rem label read too small here). */
 .home-living__sub {
-  margin-bottom: var(--dn-sp-3);
+  margin-bottom: var(--dn-sp-4);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--dn-text-2);
+}
+
+@media (min-width: 760px) {
+  .home-living__sub {
+    font-size: 1.15rem;
+  }
 }
 
 .home-living__pair {
