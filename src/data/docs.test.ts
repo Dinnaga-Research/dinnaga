@@ -126,6 +126,13 @@ describe('the launch set (#63)', () => {
 });
 
 describe('the catalogue', () => {
+  it('gives each cheat sheet its own platform tone, and no other doc a tone', () => {
+    expect(Object.fromEntries(DOCS.filter((d) => d.tone).map((d) => [d.slug, d.tone]))).toEqual({
+      'llm-best-practices-github-copilot': 'selenium',
+      'llm-best-practices-copilot-studio': 'blue',
+    });
+  });
+
   it('slugs are unique, and none is "weekly" (it would shadow /backstage/weekly)', () => {
     const slugs = DOCS.map((d) => d.slug);
     expect(new Set(slugs).size).toBe(slugs.length);

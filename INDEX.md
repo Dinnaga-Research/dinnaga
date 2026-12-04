@@ -8,7 +8,8 @@ enforced by `src/test/dirDocs.test.ts`.
 ## Visual system: Darkroom
 Spec `docs/superpowers/specs/2026-11-12-darkroom.md`. Tokens, fonts, base and layout
 primitives in `src/styles/`. IBM Plex Sans, Plex Mono for labels and nav (type spec
-`docs/superpowers/specs/2026-12-03-type-plex.md`); warm neutrals; safelight red
+`docs/superpowers/specs/2026-12-03-type-plex.md`); warm neutrals, plus toner colours inside
+the two cheat sheets only (`docs/superpowers/specs/2026-12-04-cheat-sheet-tones.md`); safelight red
 (`--dn-tested`) means "tested" and appears only on tested marks and the stamp (lint-enforced
 in `src/test/lint.test.ts` and `tests/e2e/visual-lint.spec.ts`).
 

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { DocViewer } from './DocViewer';
 import { TestedLine } from './TestedMark';
+import type { DocTone } from '../types';
 import './DocFrame.css';
 
 interface DocFrameProps {
@@ -16,6 +17,8 @@ interface DocFrameProps {
   // What an Atisha doc was checked against; rendered as a TestedLine under the title.
   tested?: string;
   docPath: string;
+  // A cheat sheet's platform colour; the viewer sets it on the host as --doc-platform.
+  tone?: DocTone;
   toRoute?: (slug: string, hash: string) => string;
 }
 
@@ -28,6 +31,7 @@ export function DocFrame({
   note,
   tested,
   docPath,
+  tone,
   toRoute,
 }: DocFrameProps) {
   // Print rules are scoped to viewer routes by this attribute, set while the frame is mounted.
@@ -50,7 +54,7 @@ export function DocFrame({
           Open standalone
         </a>
       </nav>
-      <DocViewer docPath={docPath} toRoute={toRoute} key={docPath} />
+      <DocViewer docPath={docPath} tone={tone} toRoute={toRoute} key={docPath} />
       <footer className="doc-colophon">
         <div className="dn-page dn-grid">
           <h2 className="doc-colophon-head dn-grid__label">About this doc</h2>

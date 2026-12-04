@@ -15,6 +15,7 @@ export const DOCS: DocEntry[] = [
     publish: true,
     kind: 'Cheat sheet',
     tested: 'Every control name checked against GitHub Docs on 9 Sep 2026.',
+    tone: 'selenium',
   },
   {
     slug: 'llm-best-practices-copilot-studio',
@@ -28,6 +29,7 @@ export const DOCS: DocEntry[] = [
     publish: true,
     kind: 'Cheat sheet',
     tested: 'Every control name checked against Microsoft Learn on 9 Sep 2026.',
+    tone: 'blue',
   },
   {
     slug: 'slamwich-tasting-report',

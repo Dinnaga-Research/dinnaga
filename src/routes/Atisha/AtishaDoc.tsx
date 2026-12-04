@@ -21,6 +21,7 @@ export function AtishaDoc({ docs = DOCS }: { docs?: DocEntry[] }) {
       note={doc.note || undefined}
       tested={doc.tested}
       docPath={doc.docPath}
+      tone={doc.tone}
     />
   );
 }

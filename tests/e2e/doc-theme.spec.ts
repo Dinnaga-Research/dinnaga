@@ -2,10 +2,12 @@
 // ABOUTME: at 1280 and 390 under a light OS, plus print, display headings and focus outlines.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import {
+  CHEAT_SHEET_PLATFORM,
   composite,
   contrastRatio,
   DOC_ROUTE_FAMILY,
   DOC_ROUTES,
+  DOCTRINE,
   hostLocator,
   noHorizontalOverflow,
   parseRgb,
@@ -112,7 +114,7 @@ async function checkGround(page: Page, family: ThemeFamily) {
   expect(g.bodyText).toBe(TEXT);
 }
 
-async function checkVariables(page: Page, family: ThemeFamily) {
+async function checkVariables(page: Page, family: ThemeFamily, route = '') {
   const roles = THEME_ROLES[family];
   const resolved = await readVariables(page, roles.colours);
   for (const [v, { raw, colour }] of Object.entries(resolved)) {
@@ -125,7 +127,16 @@ async function checkVariables(page: Page, family: ThemeFamily) {
   expect(resolved[roles.bg]!.colour).toBe(BG);
   expect(resolved[roles.text]!.colour).toBe(TEXT);
   expect(resolved[roles.muted]!.colour).toBe(MUTED);
-  expect(resolved[roles.accent]!.colour).toBe(TEXT);
+  // The cheat sheets keep their two-colour code in the site's toner colours; every other doc is neutral.
+  const platform = CHEAT_SHEET_PLATFORM[route];
+  if (family === 'copilot') {
+    expect(platform, `${route} has a tone`).toBeDefined();
+    expect(resolved[roles.accent]!.colour).toBe(platform);
+    expect(resolved['--gold']!.colour).toBe(DOCTRINE);
+    expect(resolved['--gold-bar']!.colour).toBe(DOCTRINE);
+  } else {
+    expect(resolved[roles.accent]!.colour).toBe(TEXT);
+  }
   if (roles.surface) expect(resolved[roles.surface]!.colour).toBe(SURFACE);
 }
 
@@ -137,9 +148,12 @@ async function checkContrast(page: Page, family: ThemeFamily) {
   const text = r[roles.text]!.colour;
   expect(contrastRatio(text, bg), 'text on bg').toBeGreaterThanOrEqual(14.5);
   expect(contrastRatio(r[roles.muted]!.colour, bg), 'muted on bg').toBeGreaterThanOrEqual(9);
-  expect(contrastRatio(r[roles.accent]!.colour, bg), 'accent on bg').toBeGreaterThanOrEqual(14.5);
+  // A toned accent (the cheat sheets) needs AAA, 7:1; a neutral one is text and needs 14.5:1.
+  const accentMin = family === 'copilot' ? 7 : 14.5;
+  expect(contrastRatio(r[roles.accent]!.colour, bg), 'accent on bg').toBeGreaterThanOrEqual(accentMin);
   if (roles.surface) {
     const surface = r[roles.surface]!.colour;
+    expect(contrastRatio(r[roles.accent]!.colour, surface), 'accent on surface').toBeGreaterThanOrEqual(accentMin);
     expect(contrastRatio(text, surface), 'text on surface').toBeGreaterThanOrEqual(14.5);
     expect(contrastRatio(r[roles.muted]!.colour, surface), 'muted on surface').toBeGreaterThanOrEqual(9);
   }
@@ -202,9 +216,9 @@ for (const vp of VIEWPORTS) {
       });
       test(`${target.label}: mapped variables resolve to the §13.2 values and none is lime`, async ({ page, context }) => {
         await target.open(page, context);
-        await checkVariables(page, family);
+        await checkVariables(page, family, target.label);
       });
-      test(`${target.label}: text >= 14.5:1, muted >= 9:1, accent >= 14.5:1, highlights with text >= 7:1`, async ({ page, context }) => {
+      test(`${target.label}: text >= 14.5:1, muted >= 9:1, accent >= 14.5:1 (toned: 7:1), highlights with text >= 7:1`, async ({ page, context }) => {
         await target.open(page, context);
         await checkContrast(page, family);
       });

@@ -6,13 +6,15 @@ import { adaptDoc, type AdaptOptions } from '../lib/docViewer/adapter';
 import { classifyLink } from '../lib/docViewer/links';
 import { devWarn } from '../lib/docViewer/devWarn';
 import { bindPrintTheme, toggleCallout } from '../lib/docViewer/quartz';
+import type { DocTone } from '../types';
 
 interface DocViewerProps {
   docPath: string;
+  tone?: DocTone;
   toRoute?: AdaptOptions['toRoute'];
 }
 
-export function DocViewer({ docPath, toRoute }: DocViewerProps) {
+export function DocViewer({ docPath, tone, toRoute }: DocViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -254,7 +256,7 @@ export function DocViewer({ docPath, toRoute }: DocViewerProps) {
       className="doc-host"
       data-doc-host=""
       aria-busy={isLoading}
-      style={HOST_STYLE}
+      style={tone ? { ...HOST_STYLE, '--doc-platform': `var(--doc-tone-${tone})` } as CSSProperties : HOST_STYLE}
     />
   );
 }

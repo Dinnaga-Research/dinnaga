@@ -93,4 +93,14 @@ describe('AtishaDoc', () => {
     renderAt('/atisha/2026-08-08');
     expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
   });
+
+  it('sets a cheat sheet tone on the viewer host as --doc-platform, and nothing without one', () => {
+    mockFetch.mockReturnValue(new Promise(() => {})); // keep the doc loading, so the host stays mounted
+    const toned = renderAt('/atisha/fixture-sheet', [{ ...FIXTURE_PUBLISHED, tone: 'selenium' }]);
+    const host = toned.container.querySelector<HTMLElement>('[data-doc-host]')!;
+    expect(host.style.getPropertyValue('--doc-platform')).toBe('var(--doc-tone-selenium)');
+    toned.unmount();
+    const plain = renderAt('/atisha/fixture-sheet', [FIXTURE_PUBLISHED]);
+    expect(plain.container.querySelector<HTMLElement>('[data-doc-host]')!.style.getPropertyValue('--doc-platform')).toBe('');
+  });
 });
