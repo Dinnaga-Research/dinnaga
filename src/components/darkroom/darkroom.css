@@ -80,8 +80,8 @@
   top: 0;
   white-space: nowrap;
   font-size: var(--dn-t-label);
-  font-stretch: var(--dn-wdth-label);
-  font-weight: 600;
+  font-family: var(--dn-font-label);
+  font-weight: 500;
   line-height: var(--dn-lh-label);
   letter-spacing: var(--dn-ls-label);
   text-transform: uppercase;
@@ -114,14 +114,16 @@
   }
 }
 
-/* The hero h1 condenses 125 to 62 in the run; its line breaks are frozen first, each line a .ln. */
+/* The hero h1 condenses 125 to 62 in the run when the face has a width axis (Archivo did; Plex has none,
+   so it holds its width). Its line breaks are frozen first, each line a .ln. */
 .run__hero h1 {
   font-size: var(--dn-t-hero);
   font-stretch: calc(var(--dn-hero-w, 125) * 1%);
-  font-weight: 800;
+  font-weight: 600;
   line-height: var(--dn-lh-hero);
   letter-spacing: var(--dn-ls-hero);
   text-wrap: balance;
+  max-width: 12em; /* two balanced lines at the 1440 comp, as the type prototype showed */
 }
 
 .run__hero h1 .ln {
@@ -147,8 +149,8 @@
   gap: 0.7rem;
   margin-top: 2.6rem;
   font-size: var(--dn-t-label);
-  font-stretch: var(--dn-wdth-label);
-  font-weight: 600;
+  font-family: var(--dn-font-label);
+  font-weight: 500;
   line-height: var(--dn-lh-label);
   letter-spacing: var(--dn-ls-label);
   text-transform: uppercase;
@@ -269,23 +271,19 @@
 
 .rail__n {
   font-size: var(--dn-t-label);
-  font-stretch: var(--dn-wdth-label);
-  font-weight: 600;
+  font-family: var(--dn-font-label);
+  font-weight: 500;
   letter-spacing: var(--dn-ls-label);
   font-variant-numeric: tabular-nums;
 }
 
 .rail__name {
   font-size: 0.95rem;
-  font-stretch: var(--dn-wdth-label);
-  font-weight: 700;
+  font-family: var(--dn-font-label);
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: var(--dn-ls-label);
   text-transform: uppercase;
-}
-
-.rail button.is-on .rail__name {
-  font-stretch: var(--dn-wdth-ui);
 }
 
 @media (max-width: 759px) {
@@ -329,13 +327,18 @@
     display: none;
   }
 
-  .rail__name {
-    font-size: 0.8rem;
+  /* Mono caps are too wide for five names (and four source labels) across a phone; below 760 px
+     both run in Plex Sans, sentence case, untracked. */
+  .rail__name,
+  .run__source {
+    font-family: var(--dn-font-site);
+    font-weight: 400; /* the current rail name is marked by colour and its tick, not weight */
+    text-transform: none;
+    letter-spacing: 0;
   }
 
-  /* Five names share a phone's width: the current one keeps its width (colour and tick mark it). */
-  .rail button.is-on .rail__name {
-    font-stretch: var(--dn-wdth-label);
+  .rail__name {
+    font-size: 0.8rem;
   }
 }
 
@@ -378,8 +381,8 @@
 
 .run__step {
   font-size: var(--dn-t-label);
-  font-stretch: var(--dn-wdth-label);
-  font-weight: 600;
+  font-family: var(--dn-font-label);
+  font-weight: 500;
   line-height: var(--dn-lh-label);
   color: var(--dn-text-label);
   font-variant-numeric: tabular-nums;
@@ -388,8 +391,8 @@
 .run__stage-name {
   margin: 0.35rem 0 0.7rem;
   font-size: var(--dn-t-stage);
-  font-stretch: var(--dn-wdth-label);
-  font-weight: 800;
+  font-family: var(--dn-font-label);
+  font-weight: 400;
   line-height: var(--dn-lh-stage);
   letter-spacing: var(--dn-ls-stage);
 }
@@ -418,8 +421,8 @@
     bottom: 1.7rem;
     display: block;
     font-size: var(--dn-t-label);
-    font-stretch: var(--dn-wdth-label);
-    font-weight: 600;
+    font-family: var(--dn-font-label);
+    font-weight: 500;
     line-height: var(--dn-lh-label);
     letter-spacing: var(--dn-ls-label);
     text-transform: uppercase;

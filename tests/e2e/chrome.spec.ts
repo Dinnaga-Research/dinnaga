@@ -234,14 +234,14 @@ test('the skip link is the first focusable element and every nav and footer link
 test.describe('fonts and the root size', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('Archivo is loaded at 600 and 800; a label computes 62% and an h1 125%', async ({ page }) => {
+  test('Plex Sans is loaded at 400 and 600 and Plex Mono at 500; a label is mono, an h1 is Plex Sans', async ({ page }) => {
     await page.goto('/no-such-page');
     await page.evaluate(() => document.fonts.ready);
-    expect(await page.evaluate(() => document.fonts.check('600 13px Archivo'))).toBe(true);
-    expect(await page.evaluate(() => document.fonts.check('800 64px Archivo'))).toBe(true);
-    expect(await page.locator('.dn-label').first().evaluate((el) => getComputedStyle(el).fontStretch)).toBe('62%');
-    expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontStretch)).toBe('125%');
-    expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"?Archivo"?,/);
+    expect(await page.evaluate(() => document.fonts.check('400 16px "IBM Plex Sans"'))).toBe(true);
+    expect(await page.evaluate(() => document.fonts.check('600 64px "IBM Plex Sans"'))).toBe(true);
+    expect(await page.evaluate(() => document.fonts.check('500 13px "IBM Plex Mono"'))).toBe(true);
+    expect(await page.locator('.dn-label').first().evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"?IBM Plex Mono"?,/);
+    expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"?IBM Plex Sans"?,/);
   });
 
   for (const [width, px] of [

@@ -12,8 +12,9 @@ export function Colophon() {
       <div className="dn-grid colophon__body">
         <div className="dn-grid__body dn-prose">
           <p>
-            Set in Archivo. Documents are set in Atkinson Hyperlegible Next, with Chivo Mono for
-            code. Noto Sans fills in Greek and the dotted IAST letters. Every face is under the SIL
+            Set in IBM Plex Sans, with IBM Plex Mono for labels. Documents are set in Atkinson
+            Hyperlegible Next, with Chivo Mono for code. Noto Sans fills in Greek and the dotted IAST
+            letters. Every face is under the SIL
             Open Font License and served from this site.
           </p>
           <p>

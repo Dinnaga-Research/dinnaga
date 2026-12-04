@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   The dinnaga.ai share card, 1200x630, rendered to public/og.png by scripts/generate-og.ts.
-  Darkroom spec (docs/superpowers/specs/2026-11-12-darkroom.md): warm ground, paper type, Archivo only.
+  Darkroom spec (docs/superpowers/specs/2026-11-12-darkroom.md): warm ground, paper type, IBM Plex Sans and Plex Mono only.
   No red: red means "tested", and nothing on the card is a tested doc. The mark's paths must match
   src/components/BrandMark.tsx (src/test/og.test.ts checks it).
 -->
@@ -11,10 +11,16 @@
   <title>Dinnaga Research share card</title>
   <style>
     @font-face {
-      font-family: 'Archivo';
-      src: url('../public/fonts/archivo-var.woff2') format('woff2');
-      font-weight: 400 800;
-      font-stretch: 62% 125%;
+      font-family: 'IBM Plex Sans';
+      src: url('../public/fonts/plex-sans-var.woff2') format('woff2');
+      font-weight: 400 600;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('../public/fonts/plex-mono-500.woff2') format('woff2');
+      font-weight: 500;
       font-display: block;
     }
 
@@ -37,21 +43,21 @@
       padding: 64px 72px 60px;
       background: #0d0c0b;
       color: #ece4d3;
-      font-family: 'Archivo', sans-serif;
+      font-family: 'IBM Plex Sans', sans-serif;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Brand role (spec 4.4): wdth 75, 700, caps, 0.06em. */
+    /* Brand role: Plex Mono 500, caps, 0.02em. */
     .brand {
       display: flex;
       align-items: center;
       gap: 18px;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 28px;
-      font-stretch: 75%;
-      font-weight: 700;
+      font-weight: 500;
       line-height: 1;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
     }
 
@@ -61,24 +67,23 @@
       flex: none;
     }
 
-    /* Display role (spec 4.4): wdth 125, 800, lh 0.95, -0.015em, sentence case. */
+    /* Display role: Plex Sans 600, lh 1.04, -0.025em, sentence case. */
     h1 {
       align-self: end;
       max-width: 1056px;
       padding-bottom: 44px;
       font-size: 96px;
-      font-stretch: 125%;
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.015em;
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
       text-wrap: balance;
     }
 
-    /* Label role (spec 4.4): wdth 62, 600, label colour; no caps needed. */
+    /* Label role: Plex Mono 500, label colour; no caps needed. */
     .domain {
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 30px;
-      font-stretch: 62%;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1;
       letter-spacing: 0.02em;
       color: #a39b8c;

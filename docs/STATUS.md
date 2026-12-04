@@ -1,8 +1,9 @@
 # Dinnaga.ai — Status & Outstanding
 
-_Last updated 2026-11-13._
+_Last updated 2026-12-03._
 
 ## Recent changes
+- **Type: Archivo replaced by IBM Plex Sans + Plex Mono** (2026-12-03, spec `docs/superpowers/specs/2026-12-03-type-plex.md`). Labels, nav, meta marks and stage names in Plex Mono; a calmer, smaller scale; the Repositories/Gists sub-heads enlarged. Chosen from four directions prototyped on the branch `prototype/type-variants`. Docs keep Atkinson and Chivo Mono for body and code.
 - **Darkroom shipped on the branch `refresh/darkroom`** (2026-11-13, #63–#72; production when the PR merges). The site moves to the Darkroom visual system (spec `docs/superpowers/specs/2026-11-12-darkroom.md`): Archivo as the one site family, warm neutrals, safelight red only on tested marks and the stamp. The homepage leads with a scroll-scrubbed frame sequence of the method (five stills under reduced motion), then the library. New pages: `/building`, Behind the scenes under `/backstage`. Docs read in the rethemed shadow-DOM reader.
 - **Removed with Darkroom:** the home terminal and its unlock phrase, the Cromulon, the boot ticker, lime, Departure Mono and JetBrains Mono. `/backstage` is reached by URL only.
 - Anonymity dropped: site names David Ryan as founder (2026-10-18, #27).
@@ -20,7 +21,7 @@ _Last updated 2026-11-13._
 - **Weekly reports** (`/backstage/weekly`, paused since 2026-09-26): data is `src/data/weeklyRuns.json`, a vendored snapshot appended by the Saturday publish step in `~/.claude/week-in-review/` (sanitize-gated, fail-closed; guard `src/data/weeklyRuns.schema.test.ts`).
 - **`api/living`** (#65): a Vercel function reading GitHub (user `weytani`, org `Dinnaga-Research`: repos pushed in the last 183 days, latest releases, public gists) and `https://weytani.substack.com/feed`. Always 200 with per-source `ok`; `Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400`, or `s-maxage=300` when a source failed. Env var **`GITHUB_TOKEN`** is optional (fine-grained, public read; set in Vercel for Production and Preview); without it GitHub's 60 requests an hour per IP apply. Not yet verified under Vercel's runtime: check on the PR preview.
 - **Share card and favicon set** regenerated on 2026-11-13 by `bun scripts/generate-og.ts` (needs Playwright's Chromium): `og.png`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `favicon.ico`. Resolves #72.
-- **Fonts:** `bun run fonts` (2026-11-12) builds `archivo-var.woff2` (Latin + arrows, preloaded, 90,100 B) and `archivo-var-exta.woff2` (Latin Extended-A under the same family, loaded only when a page uses it, e.g. the Colophon), plus Chivo Mono 400/500 for doc code. `bun run fonts -- --all` also rebuilds Atkinson and Noto. Archivo is split in two because one file with Extended-A measured about 115 KB, over the 95 KB budget. Sources in `public/fonts/SOURCES.txt`.
+- **Fonts:** `bun run fonts` (2026-12-03) builds `plex-sans-var.woff2` (wght 400–600, Latin + arrows, preloaded, 37,764 B), `plex-sans-var-exta.woff2` (Latin Extended-A, loaded only when a page uses it), Plex Mono 400/500 (preloaded 500) and Chivo Mono 400/500 for doc code. A cold load of `/` fetches 76,040 B of fonts. `bun run fonts -- --all` also rebuilds Atkinson and Noto. Sources in `public/fonts/SOURCES.txt`.
 - **Budgets** (production build, measured 2026-11-13): see the Darkroom PR body; entry JS ≤ 130 KB gzip, the run's lazy runtime ≤ 15 KB gzip, cold `/` ≤ 350 KB, font bytes on `/` ≤ 100 KB.
 
 ## Notes

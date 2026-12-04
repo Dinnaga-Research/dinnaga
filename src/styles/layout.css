@@ -50,15 +50,15 @@
 /* Label role (§4.4): condensed, 600, label colour. Caps only through .dn-label--caps, on ≤ 3 words. */
 .dn-label {
   font-size: var(--dn-t-label);
-  font-stretch: var(--dn-wdth-label);
-  font-weight: 600;
+  font-family: var(--dn-font-label);
+  font-weight: 500;
   line-height: var(--dn-lh-label);
   color: var(--dn-text-label);
   font-variant-numeric: tabular-nums;
 }
 
 .dn-label--caps {
-  font-stretch: var(--dn-wdth-label);
+  font-family: var(--dn-font-label);
   text-transform: uppercase;
   letter-spacing: var(--dn-ls-label);
 }
@@ -201,8 +201,8 @@
 
 .site-nav__word {
   font-size: var(--dn-t-brand);
-  font-stretch: var(--dn-wdth-ui);
-  font-weight: 700;
+  font-family: var(--dn-font-label);
+  font-weight: 500;
   line-height: 1;
   letter-spacing: var(--dn-ls-brand);
   text-transform: uppercase;
@@ -221,7 +221,7 @@
   align-items: center;
   min-height: 44px;
   font-size: var(--dn-t-nav);
-  font-stretch: var(--dn-wdth-ui);
+  font-family: var(--dn-font-label);
   font-weight: 500;
   line-height: var(--dn-lh-nav);
   color: var(--dn-text-2);
@@ -306,7 +306,7 @@
   margin-top: var(--dn-sp-10);
   font-size: var(--dn-t-wordmark);
   font-stretch: var(--dn-wdth-display);
-  font-weight: 800;
+  font-weight: 600;
   line-height: var(--dn-lh-wordmark);
   letter-spacing: var(--dn-ls-wordmark);
   color: var(--dn-text);

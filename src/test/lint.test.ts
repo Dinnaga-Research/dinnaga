@@ -137,15 +137,13 @@ describe('Type lint (§4.5, §10)', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('text-transform: uppercase only in rules setting font-stretch to the label or ui width', () => {
+  it('text-transform: uppercase only in rules setting the mono label family', () => {
     const offenders = rules
       .filter((r) => !r.art)
       .filter((r) => decls(r).some(([p, v]) => p === 'text-transform' && v === 'uppercase'))
       .filter(
         (r) =>
-          !decls(r).some(
-            ([p, v]) => p === 'font-stretch' && (v === 'var(--dn-wdth-label)' || v === 'var(--dn-wdth-ui)'),
-          ),
+          !decls(r).some(([p, v]) => p === 'font-family' && v === 'var(--dn-font-label)'),
       )
       .map(tag);
     expect(offenders).toEqual([]);
